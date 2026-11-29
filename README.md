@@ -1,5 +1,7 @@
 # The Valuation Street — Public MCP Server
 
+[![The Valuation Street MCP connector](https://glama.ai/mcp/connectors/io.github.thevaluationstreet/mcp-server/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.thevaluationstreet/mcp-server)
+
 Official documentation for **The Valuation Street** read-only public [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server — giving AI assistants and research workflows direct access to primary-source SEC EDGAR filing briefs, dated equity research summaries, and Form 13F superinvestor disclosures.
 
 - **Endpoint:** `https://thevaluationstreet.com/api/mcp`
