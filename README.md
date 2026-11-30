@@ -2,7 +2,7 @@
 
 [![The Valuation Street MCP connector](https://glama.ai/mcp/connectors/io.github.thevaluationstreet/mcp-server/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.thevaluationstreet/mcp-server)
 
-Official documentation for **The Valuation Street** read-only public [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server — giving AI assistants and research workflows direct access to primary-source SEC EDGAR filing briefs, dated equity research summaries, and Form 13F superinvestor disclosures.
+Official documentation for **The Valuation Street** read-only public [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server — giving AI assistants and research workflows direct access to primary-source SEC EDGAR filing briefs, dated equity research summaries, Form 13F superinvestor disclosures, and SEC share buyback screening.
 
 - **Endpoint:** `https://thevaluationstreet.com/api/mcp`
 - **Transport:** Stateless Streamable HTTP (`POST` JSON-RPC 2.0; `OPTIONS` CORS preflight; `GET` returns `405 Method Not Allowed`)
@@ -24,6 +24,7 @@ All tools are strictly **read-only**, **idempotent**, and **licensing-safe** (fi
 | `list_latest_news` | `ticker` *(string, optional)*, `limit` *(integer 1–20, optional, default 10)* | List recent published editorial briefs and primary-source SEC filing notes, optionally filtered by canonical ticker symbol. |
 | `get_superinvestor_holdings` | `slug` *(string, optional)*, `list_managers` *(boolean, optional)* | Retrieve the directory of tracked active institutional managers or a specific superinvestor's latest SEC Form 13F top-10 reported equity holdings and filing metadata (delayed quarter-end snapshots). |
 | `get_company_overview` | `symbol` *(string, required)* | Retrieve primary-source SEC identity, CIK, EDGAR links, and recent SEC filings for a public S&P 500 equity or flagship US ETF. |
+| `screen_buybacks` | `preset` *(enum, optional)*, `ticker` *(string, optional)*, `sector` *(string, optional)*, `net_shrink_only` *(boolean, optional)*, `fcf_funded_only` *(boolean, optional)*, `limit` *(integer 1–25, optional, default 10)* | Screen US-listed companies by primary-source SEC EDGAR share buyback facts: trailing 12-month cash repurchases, 1Y/3Y/5Y diluted share-count shrinkage, FCF coverage, remaining board authorizations, Reg S-K Item 703 monthly execution prices, and verified Form 8-K/6-K/SC TO-I buyback announcements. Presets: `largest_dollars` (default), `share_shrinkers`, `fcf_backed`, `largest_authorizations`, `fresh_announcements`, `item703_active`. |
 
 ---
 
@@ -90,6 +91,26 @@ curl -sS -X POST https://thevaluationstreet.com/api/mcp \
       "name": "get_superinvestor_holdings",
       "arguments": {
         "slug": "berkshire-hathaway"
+      }
+    }
+  }'
+```
+
+**Call `screen_buybacks`:**
+
+```bash
+curl -sS -X POST https://thevaluationstreet.com/api/mcp \
+  -H "Content-Type: application/json" \
+  -H "MCP-Protocol-Version: 2025-03-26" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+      "name": "screen_buybacks",
+      "arguments": {
+        "preset": "fresh_announcements",
+        "limit": 10
       }
     }
   }'
