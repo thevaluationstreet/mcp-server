@@ -1,9 +1,9 @@
-{
+﻿{
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.thevaluationstreet/mcp-server",
   "title": "The Valuation Street",
-  "description": "Independent equity research summaries, SEC filing briefs, and Form 13F superinvestor holdings.",
-  "version": "1.0.0",
+  "description": "Independent equity research, SEC filings, buybacks, 13F superinvestors, and personal watchlists.",
+  "version": "1.1.0",
   "websiteUrl": "https://thevaluationstreet.com",
   "icons": [
     {
@@ -23,6 +23,10 @@
     "id": "1476136409"
   },
   "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://thevaluationstreet.com/api/mcp/pro"
+    },
     {
       "type": "streamable-http",
       "url": "https://thevaluationstreet.com/api/mcp"
