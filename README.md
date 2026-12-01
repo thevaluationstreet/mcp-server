@@ -1,4 +1,4 @@
-﻿# The Valuation Street — Official MCP Server
+# The Valuation Street — Official MCP Server
 
 [![The Valuation Street MCP connector](https://glama.ai/mcp/connectors/io.github.thevaluationstreet/mcp-server/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.thevaluationstreet/mcp-server)
 
