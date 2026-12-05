@@ -2,11 +2,12 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "the-valuation-street",
   "displayName": "The Valuation Street",
-  "version": "1.1.0",
-  "description": "Independent equity research chapters, dated intrinsic valuation summaries, primary-source SEC filings and share buybacks, full Form 13F superinvestor holdings, and your personal Valuation Street watchlists via OAuth 2.1 MCP.",
+  "version": "1.2.0",
+  "description": "Independent equity research chapters, dated intrinsic valuation summaries, 15-year SEC-only Street Sheets & 29-metric fiscal screening, U.S. Treasury macro rates, SEC filings & share buybacks, full Form 13F superinvestor holdings, and personal watchlists via OAuth 2.1 MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Which equities have full independent research coverage on The Valuation Street? Summarize AVGO's dated Bear/Base/Bull valuation and read its thesis chapter.",
+    "Screen SPY holdings for US companies with SEC ROIC above 25%, gross margin above 50%, and net debt/EBITDA below 1.0, then pull a 10-year SEC Street Sheet on the top result.",
     "Screen US companies with the largest SEC-reported share buybacks shrinking diluted shares and covered by Free Cash Flow.",
     "Show Berkshire Hathaway's latest Form 13F holdings and largest quarter-over-quarter position changes."
   ],
@@ -21,7 +22,10 @@
   "keywords": [
     "equity-research",
     "valuation",
+    "street-sheets",
     "sec-filings",
+    "financial-statements",
+    "macro-rates",
     "form-13f",
     "buybacks",
     "finance",
