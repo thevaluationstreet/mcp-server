@@ -1,11 +1,30 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "the-valuation-street",
-  "description": "Independent equity research chapters, dated intrinsic valuation summaries, primary-source SEC filings and share buybacks, full Form 13F superinvestor holdings, and your personal Valuation Street watchlists via OAuth 2.1 MCP.",
+  "displayName": "The Valuation Street",
   "version": "1.1.0",
+  "description": "Independent equity research chapters, dated intrinsic valuation summaries, primary-source SEC filings and share buybacks, full Form 13F superinvestor holdings, and your personal Valuation Street watchlists via OAuth 2.1 MCP.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Which equities have full independent research coverage on The Valuation Street? Summarize AVGO's dated Bear/Base/Bull valuation and read its thesis chapter.",
+    "Screen US companies with the largest SEC-reported share buybacks shrinking diluted shares and covered by Free Cash Flow.",
+    "Show Berkshire Hathaway's latest Form 13F holdings and largest quarter-over-quarter position changes."
+  ],
   "author": {
     "name": "The Valuation Street",
+    "email": "support@thevaluationstreet.com",
     "url": "https://thevaluationstreet.com"
   },
   "homepage": "https://thevaluationstreet.com/account/integrations",
-  "repository": "https://github.com/thevaluationstreet/mcp-server"
+  "repository": "https://github.com/thevaluationstreet/mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "equity-research",
+    "valuation",
+    "sec-filings",
+    "form-13f",
+    "buybacks",
+    "finance",
+    "mcp"
+  ]
 }
