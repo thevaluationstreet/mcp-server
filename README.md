@@ -1,12 +1,36 @@
-# The Valuation Street — Official MCP Server
+# The Valuation Street — Official MCP Server & Claude Plugin
 
 [![The Valuation Street MCP connector](https://glama.ai/mcp/connectors/io.github.thevaluationstreet/mcp-server/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.thevaluationstreet/mcp-server)
 
-Official documentation and plugin manifest for **The Valuation Street** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers — giving AI assistants (**Claude**, **ChatGPT**, **Google Gemini / Antigravity**, **Cursor**, **VS Code**) direct access to independent equity research, full 15-year Street Sheets & 72-metric equity screening, primary-source SEC EDGAR filings, U.S. Treasury & NY Fed macro rates, share buyback analytics, Form 13F superinvestor intelligence, and your signed-in Valuation Street watchlists.
+Official documentation, MCP server manifests, and **Claude Plugin bundle** for **The Valuation Street** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers — giving AI assistants (**Claude**, **ChatGPT**, **Google Gemini / Antigravity**, **Cursor**, **VS Code**) direct access to independent equity research, full 15-year Street Sheets and 72-metric equity screening across 3,000+ US-listed equities, primary-source SEC EDGAR filings, U.S. Treasury and NY Fed macro rates, share buyback analytics, Form 13F superinvestor intelligence, and your signed-in Valuation Street watchlists.
 
-- **Claude Connectors Directory:** [The Valuation Street on Claude](https://claude.ai/directory/the-valuation-street)
+- **Claude Connectors Directory:** [The Valuation Street on Claude](https://claude.ai/directory/connectors/the-valuation-street)
 - **Official MCP Registry:** `io.github.thevaluationstreet/mcp-server` (`v1.2.0`)
 - **Manage Connected Agents:** [thevaluationstreet.com/account/integrations](https://thevaluationstreet.com/account/integrations)
+
+---
+
+## Paired Claude Plugin Bundle (`v1.2.0`)
+
+This repository ships a paired **Claude Plugin** (`.claude-plugin/plugin.json` + `.mcp.json` + core research skill + 6 slash commands) alongside the remote MCP connector at `https://thevaluationstreet.com/api/mcp/pro`. Because the plugin references the exact same authenticated MCP URL, Claude pairs the plugin with the live Valuation Street connector so you get **one unified set of 15 tools** (zero duplicate tools) plus guided institutional workflows across **claude.ai**, **Claude Desktop / Cowork**, and **Claude Code**.
+
+### Bundled Skill
+- **`valuation-street-research` (`skills/valuation-street-research/SKILL.md`):** Teaches Claude how to route across all 15 tools, apply Street Sheets screener filter units accurately (USD scale metrics in billions, percentages as plain numbers), cross-check independent research chapters against primary SEC filings and Form 13F moves, confirm before any watchlist write, and preserve canonical Valuation Street URLs, `as_of` dates, price-basis labels, and Publisher's Exclusion disclosures.
+
+### Bundled Slash Commands (`commands/`)
+| Command | Purpose |
+| --- | --- |
+| `/stock-brief <TICKER>` | Institutional single-stock tear-sheet combining independent research (when covered), 10–15Y Street Sheets financials, EOD multiples vs. 5Y/10Y medians, consensus FY1/FY2 EPS, Form 4/13D-13G ownership, SEC segments, and recent 8-K/6-K earnings releases. |
+| `/screen-ideas [preset or criteria]` | Cross-sectional 72-metric / 25-preset equity screen with screen medians, clickable `/sheets?...` URL, and compact deep-dive snapshots on the top 2–3 matches. |
+| `/superinvestor <manager or slug>` | Full Form 13F portfolio snapshot, largest QoQ `NEW` / `INCREASED` / `DECREASED` / `EXITED` moves, concentration metrics, and Valuation Street fundamental context on top additions. |
+| `/buybacks-check [ticker or sector]` | SEC-verified share buyback quality audit separating FCF-funded share-count shrinkers from SBC-offset or debt-funded repurchases, with Item 703 execution prices and remaining authorizations. |
+| `/macro-pulse` | Primary-source U.S. Treasury par & real (TIPS) yield curves, 2s10s / 3m10y spreads, 5Y/10Y inflation breakevens, NY Fed SOFR/EFFR/OBFR rates, and OFR financial stress & liquidity indicators. |
+| `/watchlist-review` | Personalized briefing of recent news, SEC earnings releases, and Form 13F filing alerts across your saved Valuation Street watchlist and 13F workspace, with explicit confirmation before any watchlist edit. |
+
+### Authentication & Data-Handling Transparency
+- **Remote endpoint:** All authenticated plugin and connector tool calls go directly to `https://thevaluationstreet.com/api/mcp/pro` over HTTPS (stateless Streamable HTTP JSON-RPC 2.0). No local executables, shell scripts, or third-party relays are bundled.
+- **OAuth 2.1 + PKCE (`S256`):** Sign in with your Valuation Street account and approve least-privilege `pro:*` scopes (`pro:research:read`, `pro:filings:read`, `pro:13f:read`, `pro:account:read`, `pro:account:write`). Only the tool arguments needed to fulfill your prompt (such as ticker symbols, screener filters, manager slugs, or confirmed watchlist edits) are sent to `thevaluationstreet.com`.
+- **Session control & privacy:** The Valuation Street does not sell reader data or serve third-party ad tracking through MCP. You can inspect connected AI agents and revoke any OAuth session in one click at [thevaluationstreet.com/account/integrations](https://thevaluationstreet.com/account/integrations).
 
 ---
 
@@ -14,7 +38,7 @@ Official documentation and plugin manifest for **The Valuation Street** [Model C
 
 | Surface | Endpoint | Authentication | Rate Limit / Tier | What You Get |
 | --- | --- | --- | --- | --- |
-| **Authenticated Reader MCP** *(Recommended)* | `https://thevaluationstreet.com/api/mcp/pro` | **OAuth 2.1 + PKCE (`S256`)** via RFC 9728 / RFC 8414 / DCR / CIMD | **Free ($0/mo)** · 300 calls/day (UTC) · 60 req/min burst | **All 15 tools:** full first-party research chapters (`get_research_module`), full web-parity 15-year Street Sheets (`get_street_sheet`) & 72-metric / 25-preset equity screener (`screen_street_sheets` with EOD closes, valuation multiples, and consensus estimates), full covered-universe SEC profiles/segments/earnings releases, U.S. Treasury & NY Fed macro rates, share buybacks, full non-truncated Form 13F superinvestor holdings & QoQ changes, and personal watchlists & 13F workspace. Manage & revoke anytime at `https://thevaluationstreet.com/account/integrations`. |
+| **Authenticated Reader MCP** *(Recommended)* | `https://thevaluationstreet.com/api/mcp/pro` | **OAuth 2.1 + PKCE (`S256`)** via RFC 9728 / RFC 8414 / DCR / CIMD | **Free (USD 0/mo)** · 300 calls/day (UTC) · 60 req/min burst | **All 15 tools:** full first-party research chapters (`get_research_module`), full web-parity 15-year Street Sheets (`get_street_sheet`) & 72-metric / 25-preset equity screener (`screen_street_sheets` with EOD closes, valuation multiples, and consensus estimates), full covered-universe SEC profiles/segments/earnings releases, U.S. Treasury & NY Fed macro rates, share buybacks, full non-truncated Form 13F superinvestor holdings & QoQ changes, and personal watchlists & 13F workspace. Manage & revoke anytime at `https://thevaluationstreet.com/account/integrations`. |
 | **Anonymous Public MCP** *(Permanently Open)* | `https://thevaluationstreet.com/api/mcp` | None required | **Free** · 60 req/min per IP | **9 read-only public tools:** Level-1 research summaries, editorial & SEC filing briefs, top-10 13F holdings, SEC company/ETF identities, share buybacks, U.S. Treasury & NY Fed macro rates, flagship SEC profiles/segments, and SEC 8-K/6-K earnings releases. |
 
 - **Transport:** Stateless Streamable HTTP (`POST` JSON-RPC 2.0; `OPTIONS` CORS preflight; `GET` returns `405` once authenticated; zero persistent SSE sockets).
@@ -53,8 +77,8 @@ No live or intraday market quotes are served. Street Sheets (`get_street_sheet`,
 
 ## Quick Start
 
-### Claude (Web & Desktop)
-Install directly from the official [Claude Connectors Directory](https://claude.ai/directory/the-valuation-street), or add manually:
+### Claude (Web, Desktop & Claude Code)
+Install directly from the official [Claude Connectors Directory](https://claude.ai/directory/connectors/the-valuation-street), load this repository as a Claude Plugin (`claude --plugin-dir .` in Claude Code or via **Plugins** in `claude.ai`), or add manually:
 1. Open **Settings → Connectors → Add custom connector**.
 2. Enter Name: `The Valuation Street` and Remote MCP Server URL: `https://thevaluationstreet.com/api/mcp/pro`.
 3. Click **Connect** and approve scopes on `thevaluationstreet.com`.
@@ -122,4 +146,4 @@ curl -sS -X POST https://thevaluationstreet.com/api/mcp \
 - **Disclosures:** [https://thevaluationstreet.com/disclosures](https://thevaluationstreet.com/disclosures)
 - **Contact & Corrections:** `support@thevaluationstreet.com`
 
-**Important Disclosure:** MedCost Data LLC, doing business as The Valuation Street, is not a registered investment adviser or broker-dealer. All data and research returned by these MCP servers is general, impersonal information derived from primary SEC EDGAR filings, public-domain U.S. Treasury / Federal Reserve / OFR datasets, end-of-day closes, and editorial research for educational and informational purposes only — not investment, financial, tax, or legal advice.
+**Important Disclosure:** MedCost Data LLC, doing business as The Valuation Street, is not a registered investment adviser or broker-dealer. All data and research returned by these MCP servers and plugin workflows is general, impersonal information derived from primary SEC EDGAR filings, public-domain U.S. Treasury / Federal Reserve / OFR datasets, end-of-day closes, and editorial research for educational and informational purposes only — not investment, financial, tax, or legal advice.

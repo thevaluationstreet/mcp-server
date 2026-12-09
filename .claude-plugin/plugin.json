@@ -1,0 +1,31 @@
+{
+  "name": "the-valuation-street",
+  "displayName": "The Valuation Street",
+  "version": "1.2.0",
+  "description": "Institutional equity research workflows, 15-year Street Sheets and 72-metric screening, SEC buybacks, U.S. Treasury macro rates, Form 13F superinvestor tracking, and watchlist briefings powered by The Valuation Street MCP.",
+  "author": {
+    "name": "The Valuation Street",
+    "email": "support@thevaluationstreet.com",
+    "url": "https://thevaluationstreet.com"
+  },
+  "homepage": "https://thevaluationstreet.com/account/integrations",
+  "repository": "https://github.com/thevaluationstreet/mcp-server",
+  "license": "MIT",
+  "icon": "./assets/icon-512.png",
+  "privacyPolicyUrl": "https://thevaluationstreet.com/privacy",
+  "documentationUrl": "https://thevaluationstreet.com/account/integrations",
+  "supportUrl": "https://thevaluationstreet.com/about",
+  "termsOfServiceUrl": "https://thevaluationstreet.com/terms",
+  "keywords": [
+    "equity-research",
+    "valuation",
+    "street-sheets",
+    "stock-screener",
+    "sec-filings",
+    "form-13f",
+    "buybacks",
+    "macro-rates",
+    "investing",
+    "finance"
+  ]
+}
