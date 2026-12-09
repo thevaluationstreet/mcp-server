@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "the-valuation-street": {
+      "type": "http",
+      "url": "https://thevaluationstreet.com/api/mcp/pro"
+    }
+  }
+}
