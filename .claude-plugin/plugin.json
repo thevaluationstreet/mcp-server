@@ -11,7 +11,7 @@
   "homepage": "https://thevaluationstreet.com/account/integrations",
   "repository": "https://github.com/thevaluationstreet/mcp-server",
   "license": "MIT",
-  "icon": "./assets/icon-512.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://thevaluationstreet.com/privacy",
   "documentationUrl": "https://thevaluationstreet.com/account/integrations",
   "supportUrl": "https://thevaluationstreet.com/about",
