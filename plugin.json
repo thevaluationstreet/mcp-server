@@ -3,13 +3,15 @@
   "name": "the-valuation-street",
   "displayName": "The Valuation Street",
   "version": "1.6.0",
-  "description": "Independent equity research chapters, weekly newsletter Letters, dated intrinsic valuation summaries, 7-axis Quantitative Analysis scorecards, full 15-year Street Sheets & 80-metric / 29-preset equity screener (EOD closes & multiples across 5,144+ US & international equities), U.S. Treasury macro rates, SEC filings & buybacks, full Form 13F superinvestor holdings, Watchlists v2, and portable D1 strategy drafts (plus optional opt-in Portfolio Tracker tools) via OAuth 2.1 MCP.",
+  "description": "Independent equity research, 15Y Street Sheets, 80-metric screener, 7-axis Quant, SEC filings, buybacks, macro rates & Form 13F via OAuth 2.1 MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Which equities have full independent research coverage on The Valuation Street? Summarize AVGO's dated Bear/Base/Bull valuation and read its thesis chapter.",
-    "Run the 'cheap-profitable' Street Sheets screener preset in the valuation view, then pull the full 10-year Street Sheet on the top match.",
-    "Screen US companies with the largest SEC-reported share buybacks shrinking diluted shares and covered by Free Cash Flow.",
-    "Show Berkshire Hathaway's latest Form 13F holdings and largest quarter-over-quarter position changes."
+    "Run the 'cheap-profitable' Street Sheets screener preset in the valuation view, then pull the full 10-year Street Sheet and 7-axis Quant scorecard on the top match.",
+    "Show Berkshire Hathaway's latest Form 13F holdings and largest quarter-over-quarter position changes, or screen US companies with FCF-funded share buybacks."
+  ],
+  "skills": [
+    "./antigravity-skills"
   ],
   "author": {
     "name": "The Valuation Street",
@@ -24,6 +26,7 @@
     "valuation",
     "street-sheets",
     "stock-screener",
+    "quant-scorecard",
     "sec-filings",
     "financial-statements",
     "macro-rates",
