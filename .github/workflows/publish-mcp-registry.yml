@@ -1,0 +1,38 @@
+name: Publish to Official MCP Registry
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish server.json via GitHub OIDC
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download official mcp-publisher v1.8.40
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.40/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp mcp-publisher
+          chmod +x /tmp/mcp-publisher
+          /tmp/mcp-publisher --version
+
+      - name: Authenticate via GitHub Actions OIDC
+        run: /tmp/mcp-publisher login github-oidc
+
+      - name: Publish server.json to Official MCP Registry
+        run: /tmp/mcp-publisher publish
+
+      - name: Verify live latest version
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thevaluationstreet%2Fmcp-server/versions/latest"
+          echo ""
