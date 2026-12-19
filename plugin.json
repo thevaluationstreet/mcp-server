@@ -18,7 +18,7 @@
     "email": "support@thevaluationstreet.com",
     "url": "https://thevaluationstreet.com"
   },
-  "homepage": "https://thevaluationstreet.com/account/integrations",
+  "homepage": "https://thevaluationstreet.com/mcp",
   "repository": "https://github.com/thevaluationstreet/mcp-server",
   "license": "MIT",
   "keywords": [
