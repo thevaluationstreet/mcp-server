@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "the-valuation-street",
   "displayName": "The Valuation Street",
-  "version": "1.2.0",
-  "description": "Independent equity research chapters, dated intrinsic valuation summaries, full 15-year Street Sheets & 72-metric equity screener (EOD closes & multiples), U.S. Treasury macro rates, SEC filings & buybacks, full Form 13F superinvestor holdings, and personal watchlists via OAuth 2.1 MCP.",
+  "version": "1.6.0",
+  "description": "Independent equity research chapters, weekly newsletter Letters, dated intrinsic valuation summaries, full 15-year Street Sheets & 72-metric equity screener (EOD closes & multiples), U.S. Treasury macro rates, SEC filings & buybacks, full Form 13F superinvestor holdings, Watchlists v2, and portable D1 strategy drafts (plus optional opt-in Portfolio Tracker tools) via OAuth 2.1 MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Which equities have full independent research coverage on The Valuation Street? Summarize AVGO's dated Bear/Base/Bull valuation and read its thesis chapter.",

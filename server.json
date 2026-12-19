@@ -3,18 +3,22 @@
   "name": "io.github.thevaluationstreet/mcp-server",
   "title": "The Valuation Street",
   "description": "Equity research, 15Y Street Sheets & 72-metric screener, SEC filings, macro rates, 13F & watchlists.",
-  "version": "1.2.0",
+  "version": "1.6.0",
   "websiteUrl": "https://thevaluationstreet.com",
   "icons": [
     {
       "src": "https://thevaluationstreet.com/icon-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     },
     {
       "src": "https://thevaluationstreet.com/icon-192.png",
       "mimeType": "image/png",
-      "sizes": ["192x192"]
+      "sizes": [
+        "192x192"
+      ]
     }
   ],
   "repository": {
