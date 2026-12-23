@@ -1,0 +1,9 @@
+﻿# Smithery manifest for The Valuation Street remote MCP server
+# Reference: https://smithery.ai/docs/config
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    properties: {}
+  exampleConfig: {}
+url: https://thevaluationstreet.com/api/mcp
